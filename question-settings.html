@@ -20,60 +20,23 @@
         <button class="button button-primary" type="button">保存</button>
       </div>
 
-      <div class="question-list">
-        <section class="question-item">
-          <div class="field question-name">
-            <label for="question-name-1">設問の名前</label>
-            <input id="question-name-1" type="text" value="気分が良い">
-          </div>
-          <div class="field question-attribute">
-            <label for="question-attribute-1">属性</label>
-            <select id="question-attribute-1">
-              <option value="good" selected>good</option>
-              <option value="warning">warning</option>
-              <option value="bad">bad</option>
-              <option value="coping">coping</option>
-            </select>
-          </div>
-          <button class="button button-delete" type="button">削除</button>
-        </section>
-
-        <section class="question-item">
-          <div class="field question-name">
-            <label for="question-name-2">設問の名前</label>
-            <input id="question-name-2" type="text" value="食事をとった">
-          </div>
-          <div class="field question-attribute">
-            <label for="question-attribute-2">属性</label>
-            <select id="question-attribute-2">
-              <option value="good">good</option>
-              <option value="warning">warning</option>
-              <option value="bad">bad</option>
-              <option value="coping" selected>coping</option>
-            </select>
-          </div>
-          <button class="button button-delete" type="button">削除</button>
-        </section>
-
-        <section class="question-item">
-          <div class="field question-name">
-            <label for="question-name-3">設問の名前</label>
-            <input id="question-name-3" type="text" value="少し疲れている">
-          </div>
-          <div class="field question-attribute">
-            <label for="question-attribute-3">属性</label>
-            <select id="question-attribute-3">
-              <option value="good">good</option>
-              <option value="warning" selected>warning</option>
-              <option value="bad">bad</option>
-              <option value="coping">coping</option>
-            </select>
-          </div>
-          <button class="button button-delete" type="button">削除</button>
-        </section>
-      </div>
+      <div id="question-list" class="question-list"></div>
 
       <button class="button button-add" type="button">新しい設問を追加</button>
     </main>
+
+    <template id="question-item-template">
+      <section class="question-item">
+        <div class="field question-name">
+          <label>設問の名前</label>
+          <input type="text">
+        </div>
+        <div class="field question-attribute">
+          <label>属性</label>
+          <select></select>
+        </div>
+        <button class="button button-delete" type="button">削除</button>
+      </section>
+    </template>
   </body>
 </html>
