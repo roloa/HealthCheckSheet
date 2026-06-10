@@ -3,7 +3,7 @@ import {
   QUESTION_ATTRIBUTES,
 } from "../models/question.js";
 
-const sampleQuestions = [
+let questions = [
   createQuestion({
     name: "気分が良い",
     attribute: "good",
@@ -21,6 +21,9 @@ const sampleQuestions = [
 const questionList = document.querySelector("#question-list");
 const questionItemTemplate = document.querySelector(
   "#question-item-template",
+);
+const addQuestionButton = document.querySelector(
+  "#add-question-button",
 );
 
 function createAttributeOptions(selectElement) {
@@ -60,6 +63,64 @@ function renderQuestion(question) {
   questionList.append(fragment);
 }
 
-for (const question of sampleQuestions) {
-  renderQuestion(question);
+function readQuestionsFromView() {
+  questions = Array.from(
+    questionList.querySelectorAll(".question-item"),
+    (questionItem) => {
+      const nameInput = questionItem.querySelector(
+        ".question-name input",
+      );
+      const attributeSelect = questionItem.querySelector(
+        ".question-attribute select",
+      );
+
+      return createQuestion({
+        id: questionItem.dataset.questionId,
+        name: nameInput.value,
+        attribute: attributeSelect.value,
+      });
+    },
+  );
 }
+
+function renderQuestions() {
+  questionList.replaceChildren();
+
+  for (const question of questions) {
+    renderQuestion(question);
+  }
+}
+
+function addQuestion() {
+  readQuestionsFromView();
+
+  const newQuestion = createQuestion();
+  questions.push(newQuestion);
+  renderQuestions();
+
+  document.querySelector(`#${newQuestion.id}-name`).focus();
+}
+
+function deleteQuestion(questionId) {
+  readQuestionsFromView();
+  questions = questions.filter(
+    (question) => question.id !== questionId,
+  );
+  renderQuestions();
+}
+
+function handleQuestionListClick(event) {
+  const deleteButton = event.target.closest(".button-delete");
+
+  if (!deleteButton) {
+    return;
+  }
+
+  const questionItem = deleteButton.closest(".question-item");
+  deleteQuestion(questionItem.dataset.questionId);
+}
+
+addQuestionButton.addEventListener("click", addQuestion);
+questionList.addEventListener("click", handleQuestionListClick);
+
+renderQuestions();
