@@ -2,6 +2,10 @@ import {
   createQuestion,
   QUESTION_ATTRIBUTES,
 } from "../models/question.js";
+import {
+  loadQuestions,
+  saveQuestions,
+} from "../storage/question-storage.js";
 
 let questions = [
   createQuestion({
@@ -24,6 +28,12 @@ const questionItemTemplate = document.querySelector(
 );
 const addQuestionButton = document.querySelector(
   "#add-question-button",
+);
+const loadQuestionsButton = document.querySelector(
+  "#load-questions-button",
+);
+const saveQuestionsButton = document.querySelector(
+  "#save-questions-button",
 );
 
 function createAttributeOptions(selectElement) {
@@ -120,7 +130,40 @@ function handleQuestionListClick(event) {
   deleteQuestion(questionItem.dataset.questionId);
 }
 
+function handleSaveQuestions() {
+  try {
+    readQuestionsFromView();
+    saveQuestions(questions);
+    window.alert("設問を保存しました。");
+  } catch (error) {
+    console.error(error);
+    window.alert("設問を保存できませんでした。");
+  }
+}
+
+function handleLoadQuestions() {
+  try {
+    const storedQuestions = loadQuestions();
+
+    if (storedQuestions === null) {
+      window.alert("保存された設問はありません。");
+      return;
+    }
+
+    questions = storedQuestions.map((question) =>
+      createQuestion(question),
+    );
+    renderQuestions();
+    window.alert("設問を読み込みました。");
+  } catch (error) {
+    console.error(error);
+    window.alert("設問を読み込めませんでした。");
+  }
+}
+
 addQuestionButton.addEventListener("click", addQuestion);
 questionList.addEventListener("click", handleQuestionListClick);
+saveQuestionsButton.addEventListener("click", handleSaveQuestions);
+loadQuestionsButton.addEventListener("click", handleLoadQuestions);
 
 renderQuestions();

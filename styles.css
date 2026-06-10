@@ -53,6 +53,11 @@ main {
   font-size: 1.35rem;
 }
 
+.page-actions {
+  display: flex;
+  gap: 8px;
+}
+
 .button,
 input,
 select {
