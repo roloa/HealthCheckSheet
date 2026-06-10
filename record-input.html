@@ -13,5 +13,50 @@
         <a class="header-title" href="index.html">Health Check Sheet</a>
       </div>
     </header>
+
+    <main class="container">
+      <div class="page-heading">
+        <h1>レコード入力</h1>
+      </div>
+
+      <form id="record-form" class="record-form">
+        <div class="field">
+          <label for="recorded-at">記録日時</label>
+          <input
+            id="recorded-at"
+            name="recordedAt"
+            type="datetime-local"
+            required
+          >
+        </div>
+
+        <fieldset class="question-checks">
+          <legend>設問</legend>
+          <div id="record-question-list" class="record-question-list"></div>
+          <p id="question-list-message" class="form-message" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="record-note">自由記述</label>
+          <textarea
+            id="record-note"
+            name="note"
+            rows="6"
+            placeholder="気になったことや、今日の様子を記録できます"
+          ></textarea>
+        </div>
+
+        <button class="button button-primary record-submit" type="submit">
+          記録する
+        </button>
+      </form>
+    </main>
+
+    <template id="record-question-template">
+      <label class="record-question">
+        <input type="checkbox" name="checkedQuestions">
+        <span class="record-question-text"></span>
+      </label>
+    </template>
   </body>
 </html>
