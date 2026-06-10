@@ -94,6 +94,19 @@ textarea {
   border-color: #ad6227;
 }
 
+.button-danger {
+  color: #fff;
+  background: #b44d3d;
+  border-color: #b44d3d;
+}
+
+.button-danger:hover,
+.button-danger:focus-visible {
+  color: #fff;
+  background: #953b2f;
+  border-color: #953b2f;
+}
+
 .question-list {
   display: grid;
   gap: 16px;
@@ -269,6 +282,119 @@ textarea {
   width: 100%;
 }
 
+.record-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background: #fffaf3;
+  box-shadow: 0 2px 6px rgb(111 72 38 / 8%);
+  font-size: clamp(0.65rem, 2.6vw, 0.85rem);
+}
+
+.record-table th,
+.record-table td {
+  padding: 6px 3px;
+  border: 1px solid #dfbd94;
+}
+
+.record-table thead th {
+  background: #f8dfc1;
+}
+
+.record-date-heading,
+.record-date {
+  width: 20%;
+}
+
+.record-note-heading,
+.record-note {
+  width: 28%;
+}
+
+.record-question-heading {
+  height: 10rem;
+  padding-block: 8px;
+  border-top: 5px solid #d8b78f;
+  line-height: 1.2;
+  text-align: start;
+  vertical-align: bottom;
+  writing-mode: vertical-rl;
+}
+
+.record-question-heading[data-attribute="good"] {
+  border-top-color: #6e9d68;
+}
+
+.record-question-heading[data-attribute="warning"] {
+  border-top-color: #d7a53c;
+}
+
+.record-question-heading[data-attribute="bad"] {
+  border-top-color: #c76555;
+}
+
+.record-question-heading[data-attribute="coping"] {
+  border-top-color: #668fb3;
+}
+
+.record-date {
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.record-answer {
+  height: 42px;
+  padding-inline: 0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.record-answer-mark {
+  color: #c87935;
+  font-size: clamp(0.65rem, 3vw, 1rem);
+}
+
+.record-note {
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.settings-list {
+  display: grid;
+  gap: 16px;
+}
+
+.settings-section {
+  display: grid;
+  gap: 18px;
+  padding: 20px;
+  background: #fffaf3;
+  border: 1px solid #e9c79f;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgb(111 72 38 / 8%);
+}
+
+.settings-section h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.settings-section p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+.settings-danger {
+  border-color: #dda99f;
+}
+
+.settings-section .button {
+  width: 100%;
+}
+
 @media (min-width: 640px) {
   .site-header {
     padding-block: 26px;
@@ -285,5 +411,14 @@ textarea {
   .question-item {
     grid-template-columns: minmax(0, 1fr) 150px auto;
     align-items: end;
+  }
+
+  .settings-section {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .settings-section .button {
+    width: auto;
   }
 }

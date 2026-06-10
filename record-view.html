@@ -13,5 +13,23 @@
         <a class="header-title" href="index.html">Health Check Sheet</a>
       </div>
     </header>
+
+    <main class="container">
+      <div class="page-heading">
+        <h1>レコード表示</h1>
+      </div>
+
+      <p id="record-view-message" class="form-message" hidden></p>
+
+      <table id="record-table" class="record-table" hidden>
+        <thead>
+          <tr id="record-table-heading">
+            <th class="record-date-heading" scope="col">日時</th>
+            <th class="record-note-heading" scope="col">自由記述</th>
+          </tr>
+        </thead>
+        <tbody id="record-table-body"></tbody>
+      </table>
+    </main>
   </body>
 </html>

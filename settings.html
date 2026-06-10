@@ -13,5 +13,47 @@
         <a class="header-title" href="index.html">Health Check Sheet</a>
       </div>
     </header>
+
+    <main class="container">
+      <div class="page-heading">
+        <h1>その他の設定</h1>
+      </div>
+
+      <div class="settings-list">
+        <section class="settings-section">
+          <div>
+            <h2>サンプルデータの投入</h2>
+            <p>
+              現在の設問とレコードを、動作確認用のサンプルデータで
+              上書きします。
+            </p>
+          </div>
+          <button
+            id="load-sample-data-button"
+            class="button button-primary"
+            type="button"
+          >
+            サンプルデータで上書き
+          </button>
+        </section>
+
+        <section class="settings-section settings-danger">
+          <div>
+            <h2>全データの削除</h2>
+            <p>
+              保存されている設問とレコードをすべて削除します。
+              この操作は元に戻せません。
+            </p>
+          </div>
+          <button
+            id="delete-all-data-button"
+            class="button button-danger"
+            type="button"
+          >
+            全データを削除
+          </button>
+        </section>
+      </div>
+    </main>
   </body>
 </html>

@@ -38,3 +38,7 @@ export function addRecord(record) {
   records.push(record);
   saveRecords(records);
 }
+
+export function clearRecords() {
+  localStorage.removeItem(STORAGE_KEY);
+}

@@ -29,3 +29,7 @@ export function saveQuestions(questions) {
 
   localStorage.setItem(STORAGE_KEY, JSON.stringify(questions));
 }
+
+export function clearQuestions() {
+  localStorage.removeItem(STORAGE_KEY);
+}
