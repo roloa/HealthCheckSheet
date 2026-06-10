@@ -1,7 +1,10 @@
+import { createRecord } from "../models/record.js";
 import { loadQuestions } from "../storage/question-storage.js";
+import { addRecord } from "../storage/record-storage.js";
 
 const recordForm = document.querySelector("#record-form");
 const recordedAtInput = document.querySelector("#recorded-at");
+const recordNoteInput = document.querySelector("#record-note");
 const questionList = document.querySelector("#record-question-list");
 const questionListMessage = document.querySelector(
   "#question-list-message",
@@ -59,7 +62,27 @@ function initializeQuestions() {
 
 function handleRecordSubmit(event) {
   event.preventDefault();
-  window.alert("入力内容を確認しました。レコード保存は今後実装します。");
+
+  const timestamp = new Date(recordedAtInput.value).getTime();
+  const answers = Array.from(
+    questionList.querySelectorAll('input[type="checkbox"]'),
+    (checkbox) => checkbox.checked,
+  );
+  const record = createRecord({
+    timestamp,
+    answers,
+    note: recordNoteInput.value,
+  });
+
+  try {
+    addRecord(record);
+    recordForm.reset();
+    recordedAtInput.value = toLocalDateTimeValue(new Date());
+    window.alert("レコードを保存しました。");
+  } catch (error) {
+    console.error(error);
+    window.alert("レコードを保存できませんでした。");
+  }
 }
 
 recordedAtInput.value = toLocalDateTimeValue(new Date());
