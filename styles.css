@@ -146,6 +146,11 @@ select {
   border-style: dashed;
 }
 
+.button-sort {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
 .page-links {
   display: grid;
   gap: 14px;

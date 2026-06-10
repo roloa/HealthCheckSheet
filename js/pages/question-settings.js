@@ -35,6 +35,9 @@ const loadQuestionsButton = document.querySelector(
 const saveQuestionsButton = document.querySelector(
   "#save-questions-button",
 );
+const sortQuestionsButton = document.querySelector(
+  "#sort-questions-button",
+);
 
 function createAttributeOptions(selectElement) {
   for (const attribute of QUESTION_ATTRIBUTES) {
@@ -119,6 +122,27 @@ function deleteQuestion(questionId) {
   renderQuestions();
 }
 
+function sortQuestionsByAttribute() {
+  readQuestionsFromView();
+
+  questions = questions
+    .map((question, index) => ({ question, index }))
+    .sort((left, right) => {
+      const leftOrder = QUESTION_ATTRIBUTES.indexOf(
+        left.question.attribute,
+      );
+      const rightOrder = QUESTION_ATTRIBUTES.indexOf(
+        right.question.attribute,
+      );
+      const attributeOrder = leftOrder - rightOrder;
+
+      return attributeOrder || left.index - right.index;
+    })
+    .map(({ question }) => question);
+
+  renderQuestions();
+}
+
 function handleQuestionListClick(event) {
   const deleteButton = event.target.closest(".button-delete");
 
@@ -141,6 +165,13 @@ function handleSaveQuestions() {
   }
 }
 
+function applyStoredQuestions(storedQuestions) {
+  questions = storedQuestions.map((question) =>
+    createQuestion(question),
+  );
+  renderQuestions();
+}
+
 function handleLoadQuestions() {
   try {
     const storedQuestions = loadQuestions();
@@ -150,10 +181,7 @@ function handleLoadQuestions() {
       return;
     }
 
-    questions = storedQuestions.map((question) =>
-      createQuestion(question),
-    );
-    renderQuestions();
+    applyStoredQuestions(storedQuestions);
     window.alert("設問を読み込みました。");
   } catch (error) {
     console.error(error);
@@ -161,9 +189,31 @@ function handleLoadQuestions() {
   }
 }
 
+function initializeQuestions() {
+  try {
+    const storedQuestions = loadQuestions();
+
+    if (storedQuestions !== null) {
+      applyStoredQuestions(storedQuestions);
+      return;
+    }
+  } catch (error) {
+    console.error(error);
+    window.alert(
+      "保存された設問を読み込めなかったため、サンプルを表示します。",
+    );
+  }
+
+  renderQuestions();
+}
+
 addQuestionButton.addEventListener("click", addQuestion);
 questionList.addEventListener("click", handleQuestionListClick);
 saveQuestionsButton.addEventListener("click", handleSaveQuestions);
 loadQuestionsButton.addEventListener("click", handleLoadQuestions);
+sortQuestionsButton.addEventListener(
+  "click",
+  sortQuestionsByAttribute,
+);
 
-renderQuestions();
+initializeQuestions();
