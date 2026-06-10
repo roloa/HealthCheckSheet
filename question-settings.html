@@ -34,8 +34,12 @@
     <template id="question-item-template">
       <section class="question-item">
         <div class="field question-name">
-          <label>設問の名前</label>
-          <input type="text">
+          <label>設問文</label>
+          <input
+            type="text"
+            name="questionText"
+            autocomplete="off"
+          >
         </div>
         <div class="field question-attribute">
           <label>属性</label>
