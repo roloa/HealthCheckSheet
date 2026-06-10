@@ -313,28 +313,41 @@ textarea {
 
 .record-question-heading {
   height: 10rem;
-  padding-block: 8px;
-  border-top: 5px solid #d8b78f;
+  padding: 0;
   line-height: 1.2;
+  vertical-align: top;
+}
+
+.record-question-attribute-band {
+  display: block;
+  width: 100%;
+  height: 10px;
+  background: #d8b78f;
+}
+
+.record-question-heading-text {
+  display: block;
+  width: max-content;
+  height: calc(10rem - 10px);
+  margin-inline: auto;
   text-align: start;
-  vertical-align: bottom;
   writing-mode: vertical-rl;
 }
 
-.record-question-heading[data-attribute="good"] {
-  border-top-color: #6e9d68;
+.record-question-attribute-band[data-attribute="good"] {
+  background: #6e9d68;
 }
 
-.record-question-heading[data-attribute="warning"] {
-  border-top-color: #d7a53c;
+.record-question-attribute-band[data-attribute="warning"] {
+  background: #d7a53c;
 }
 
-.record-question-heading[data-attribute="bad"] {
-  border-top-color: #c76555;
+.record-question-attribute-band[data-attribute="bad"] {
+  background: #c76555;
 }
 
-.record-question-heading[data-attribute="coping"] {
-  border-top-color: #668fb3;
+.record-question-attribute-band[data-attribute="coping"] {
+  background: #668fb3;
 }
 
 .record-date {

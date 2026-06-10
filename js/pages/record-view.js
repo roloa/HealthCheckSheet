@@ -23,10 +23,17 @@ function showMessage(message) {
 
 function createQuestionHeading(question) {
   const heading = document.createElement("th");
+  const attributeBand = document.createElement("span");
+  const questionText = document.createElement("span");
+
   heading.className = "record-question-heading";
   heading.scope = "col";
-  heading.dataset.attribute = question.attribute;
-  heading.textContent = question.name;
+  attributeBand.className = "record-question-attribute-band";
+  attributeBand.dataset.attribute = question.attribute;
+  attributeBand.setAttribute("aria-hidden", "true");
+  questionText.className = "record-question-heading-text";
+  questionText.textContent = question.name;
+  heading.append(attributeBand, questionText);
 
   return heading;
 }
